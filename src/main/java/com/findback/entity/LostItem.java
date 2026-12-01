@@ -1,9 +1,12 @@
 package com.findback.entity;
 
 import jakarta.persistence.Entity;
+
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 
 @Entity
 public class LostItem {
@@ -11,10 +14,18 @@ public class LostItem {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;
-
+	
+	@NotBlank(message = "Item name cannot be empty")
 	private String itemName;
+	@NotBlank(message="Description cannot be empty")
 	private String description;
+	@NotBlank(message="Location cannot be empty")
 	private String location;
+	@NotBlank(message="Status cannot be empty")
+	@Pattern(
+			regexp="LOST|FOUND",
+			message= "Status must be Lost or Found"
+	)
 	private String status;
 	
 	

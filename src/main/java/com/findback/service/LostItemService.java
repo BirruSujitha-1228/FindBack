@@ -17,8 +17,16 @@ public interface LostItemService {
 
 // 4. Update an existing item
 	LostItem updateItem(Integer id, LostItem item);
+	
+	LostItem updateItemStatus(Integer id, String status);
 
 // 5. Delete an item by ID
 	void deleteItem(Integer id);
+	
+	List<LostItem>searchItemsByName(String itemName);
+	
+	List<LostItem>getItemsByStatus(String status);
+	
+	List<LostItem> findMatchesForLostItem(Integer id);
 
 }
